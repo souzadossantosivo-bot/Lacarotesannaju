@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LeliLaços - Gestão para Laceiras</title>
+  <style>
+    :root {
+      --primary: #ff8fa3;
+      --primary-hover: #ff758f;
+      --bg: #fff0f3;
+      --card-bg: #ffffff;
+      --text: #4a4e69;
+      --border: #ffccd5;
+      --success: #2a9d8f;
+      --danger: #e63946;
+      --warning: #e9c46a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 620px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    header {
+      text-align: center;
+      padding: 10px 0;
+    }
+
+    header h1 {
+      color: #c9184a;
+      font-size: 1.8rem;
+    }
+
+    header p {
+      font-size: 0.9rem;
+      color: #590d22;
+    }
+
+    .card {
+      background-color: var(--card-bg);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      color: #a4133c;
+      border-bottom: 2px solid var(--bg);
+      padding-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .card h2 small {
+      font-size: 0.8rem;
+      font-weight: normal;
+      color: #4a4e69;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    input,
+    select,
+    button {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 0.95rem;
+    }
+
+    input:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px #ffccd5;
+    }
+
+    button {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      margin-top: 5px;
+    }
+
+    button:hover {
+      background-color: var(--primary-hover);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      background-color: #e0e1e9;
+      color: #4a4e69;
+    }
+    .btn-secondary:hover {
+      background-color: #d0d1d9;
+    }
+
+    .btn-success {
+      background-color: var(--success);
+    }
+    .btn-success:hover {
+      background-color: #21867a;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+      margin-top: 0;
+    }
+    .btn-outline:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    .row-buttons {
+      display: flex;
+      gap: 8px;
+    }
+    .row-buttons button {
+      flex: 1;
+    }
+
+    .result-box {
+      margin-top: 15px;
+      padding: 12px 16px;
+      background-color: #fff0f3;
+      border-radius: 8px;
+      border-left: 4px solid var(--primary);
+      transition: all 0.2s;
+    }
+
+    .result-box p {
+      font-size: 0.95rem;
+      margin-bottom: 4px;
+    }
+
+    .highlight {
+      font-weight: bold;
+      font-size: 1.2rem;
+      color: #c9184a;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    li {
+      padding: 12px 8px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    li:last-child {
+      border-bottom: none;
+    }
+
+    .li-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+    }
+
+    .li-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .li-info .cliente {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+    .li-info .item {
+      font-size: 0.85rem;
+      color: #5a5e79;
+    }
+    .li-info .data {
+      font-size: 0.7rem;
+      color: #888;
+    }
+
+    .li-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-weight: 600;
+    }
+
+    .badge-pending {
+      background-color: #ffe0e0;
+      color: #b00020;
+    }
+
+    .badge-done {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .btn-icon {
+      background: transparent;
+      border: none;
+      width: auto;
+      padding: 4px 8px;
+      font-size: 0.9rem;
+      margin: 0;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: background 0.1s;
+      color: var(--text);
+    }
+
+    .btn-icon:hover {
+      background-color: #f0f0f0;
+    }
+
+    .btn-icon.danger {
+      color: var(--danger);
+    }
+    .btn-icon.danger:hover {
+      background-color: #ffe0e0;
+    }
+
+    .btn-icon.success {
+      color: var(--success);
+    }
+    .btn-icon.success:hover {
+      background-color: #d4edda;
+    }
+
+    .resumo-pedidos {
+      display: flex;
+      justify-content: space-around;
+      background-color: #f8f9fa;
+      padding: 10px;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 0.9rem;
+    }
+
+    .resumo-pedidos span {
+      font-weight: bold;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #333;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 30px;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      z-index: 1000;
+      pointer-events: none;
+      font-weight: 500;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+      pointer-events: auto;
+    }
+
+    .toast.success {
+      background: var(--success);
+    }
+    .toast.error {
+      background: var(--danger);
+    }
+
+    .empty-state {
+      color: #888;
+      text-align: center;
+      padding: 20px 0;
+      font-style: italic;
+    }
+
+    .material-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid #eee;
+    }
+    .material-item:last-child {
+      border-bottom: none;
+    }
+    .material-info {
+      display: flex;
+      gap: 12px;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .material-info .nome {
+      font-weight: 600;
+    }
+    .material-info .preco {
+      color: var(--success);
+    }
+    .material-info .qtd {
+      color: #888;
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 480px) {
+      .li-header {
+        flex-wrap: wrap;
+      }
+      .li-actions {
+        margin-top: 4px;
+        width: 100%;
+        justify-content: flex-start;
+      }
+      .resumo-pedidos {
+        flex-direction: column;
+        gap: 4px;
+        align-items: center;
+      }
+      .material-item {
+        flex-wrap: wrap;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    <!-- Toast -->
+    <div id="toast" class="toast"></div>
+
+    <header>
+      <h1>🎀 Atelier de Laços</h1>
+      <p>Precificação, Materiais e Gestão</p>
+    </header>
+
+    <!-- MATERIAIS -->
+    <section class="card">
+      <h2>📦 Meus Materiais</h2>
+      <form id="material-form">
+        <div class="form-group">
+          <label for="material-nome">Nome do Material</label>
+          <input type="text" id="material-nome" placeholder="Ex: Fita de Cetim 25mm" required>
+        </div>
+        <div class="form-group">
+          <label for="material-preco">Preço Unitário (R$)</label>
+          <input type="number" step="0.01" min="0" id="material-preco" placeholder="0.00" required>
+        </div>
+        <div class="form-group">
+          <label for="material-qtd">Quantidade em Estoque (opcional)</label>
+          <input type="number" step="1" min="0" id="material-qtd" placeholder="Ex: 10">
+        </div>
+        <div class="row-buttons">
+          <button type="button" onclick="salvarMaterial()">➕ Adicionar</button>
+          <button type="button" class="btn-secondary" onclick="limparFormMaterial()">Limpar</button>
+        </div>
+      </form>
+
+      <div style="margin-top: 15px;">
+        <ul id="lista-materiais">
+          <li class="empty-state">Nenhum material cadastrado.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CALCULADORA DE PREÇO -->
+    <section class="card">
+      <h2>Calculadora de Precificação</h2>
+      <form id="calc-form" oninput="calcularPreco()">
+        <div class="form-group">
+          <label for="nome-laco">Nome do Laço</label>
+          <input type="text" id="nome-laco" placeholder="Ex: Laço Amora M" required>
+        </div>
+
+        <div class="form-group">
+          <label for="material-select">Usar um material cadastrado</label>
+          <select id="material-select" onchange="usarMaterialSelecionado()">
+            <option value="">-- Selecione --</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="custo-material">Custo Total dos Materiais (R$)</label>
+          <input type="number" step="0.01" min="0" id="custo-material" placeholder="Fitas, presilha..." required>
+        </div>
+
+        <div class="form-group">
+          <label for="tempo-minutos">Tempo de Confecção (minutos)</label>
+          <input type="number" min="0" id="tempo-minutos" placeholder="Ex: 30" required>
+        </div>
+
+        <div class="form-group">
+          <label for="valor-hora">Sua Hora de Trabalho (R$)</label>
+          <input type="number" step="0.01" min="0" id="valor-hora" value="15.00" required>
+        </div>
+
+        <div class="form-group">
+          <label for="margem-lucro">Margem de Lucro (%)</label>
+          <input type="number" min="0" id="margem-lucro" value="100" required>
+        </div>
+
+        <div class="row-buttons">
+          <button type="button" onclick="calcularPreco()">Calcular Agora</button>
+          <button type="button" class="btn-secondary" onclick="criarPedidoDoCalculo()">📋 Usar no Pedido</button>
+        </div>
+      </form>
+
+      <div class="result-box" id="resultado" style="display: none;">
+        <p>Custo da Mão de Obra: <span id="res-mao-obra">R$ 0,00</span></p>
+        <p>Custo Total (Material + Mão de Obra): <span id="res-custo-total">R$ 0,00</span></p>
+        <p class="highlight">Preço Sugerido de Venda: <span id="res-preco-final">R$ 0,00</span></p>
+      </div>
+    </section>
+
+    <!-- NOVO PEDIDO -->
+    <section class="card">
+      <h2>Registrar Novo Pedido</h2>
+      <form id="pedido-form">
+        <div class="form-group">
+          <label for="cliente-nome">Nome da Cliente</label>
+          <input type="text" id="cliente-nome" placeholder="Ex: Maria Silva" required>
+        </div>
+
+        <div class="form-group">
+          <label for="pedido-item">Item / Laço</label>
+          <input type="text" id="pedido-item" placeholder="Ex: Kit 3 Laços RN" required>
+        </div>
+
+        <div class="form-group">
+          <label for="pedido-valor">Valor do Pedido (R$)</label>
+          <input type="number" step="0.01" min="0" id="pedido-valor" placeholder="0.00" required>
+        </div>
+
+        <button type="button" onclick="salvarPedido()">💾 Salvar Pedido</button>
+      </form>
+    </section>
+
+    <!-- LISTA DE PEDIDOS -->
+    <section class="card">
+      <h2>
+        Pedidos Registrados
+        <small id="total-pedidos-count">0 itens</small>
+      </h2>
+
+      <div class="resumo-pedidos" id="resumo-pedidos">
+        <div>💰 Total Geral: <span id="total-geral">R$ 0,00</span></div>
+        <div>⏳ Pendentes: <span id="total-pendentes">R$ 0,00</span></div>
+        <div>✅ Concluídos: <span id="total-concluidos">R$ 0,00</span></div>
+      </div>
+
+      <ul id="lista-pedidos">
+        <li class="empty-state">Nenhum pedido cadastrado ainda.</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    // ------------------------------------------------------------
+    // LÓGICA DE MATERIAIS (LOCAL STORAGE)
+    // ------------------------------------------------------------
+    let materiais = JSON.parse(localStorage.getItem('lacos_materiais')) || [];
+
+    function renderizarMateriais() {
+      const lista = document.getElementById('lista-materiais');
+      lista.innerHTML = '';
+
+      if (materiais.length === 0) {
+        lista.innerHTML = '<li class="empty-state">Nenhum material cadastrado.</li>';
+        atualizarSelectMateriais();
+        return;
+      }
+
+      materiais.forEach((mat, index) => {
+        const li = document.createElement('li');
+        li.className = 'material-item';
+        li.innerHTML = `
+          <div class="material-info">
+            <span class="nome">${mat.nome}</span>
+            <span class="preco">R$ ${parseFloat(mat.preco).toFixed(2)}</span>
+            <span class="qtd">📦 ${mat.quantidade || 0} un.</span>
+          </div>
+          <div class="li-actions">
+            <button class="btn-icon success" onclick="usarMaterial(${index})" title="Usar na calculadora">📥</button>
+            <button class="btn-icon" onclick="editarMaterial(${index})" title="Editar">✏️</button>
+            <button class="btn-icon danger" onclick="removerMaterial(${index})" title="Excluir">🗑️</button>
+          </div>
+        `;
+        lista.appendChild(li);
+      });
+
+      atualizarSelectMateriais();
+    }
+
+    function salvarMaterial() {
+      const nome = document.getElementById('material-nome').value.trim();
+      const preco = document.getElementById('material-preco').value.trim();
+      const quantidade = document.getElementById('material-qtd').value.trim() || 0;
+
+      if (!nome || !preco) {
+        mostrarToast('Preencha nome e preço do material.', 'error');
+        return;
+      }
+
+      if (isNaN(parseFloat(preco)) || parseFloat(preco) < 0) {
+        mostrarToast('Preço inválido.', 'error');
+        return;
+      }
+
+      materiais.push({
+        nome,
+        preco: parseFloat(preco).toFixed(2),
+        quantidade: parseInt(quantidade) || 0
+      });
+
+      localStorage.setItem('lacos_materiais', JSON.stringify(materiais));
+      limparFormMaterial();
+      renderizarMateriais();
+      mostrarToast(`Material "${nome}" adicionado!`, 'success');
+    }
+
+    function removerMaterial(index) {
+      if (!confirm(`Remover "${materiais[index].nome}"?`)) return;
+      materiais.splice(index, 1);
+      localStorage.setItem('lacos_materiais', JSON.stringify(materiais));
+      renderizarMateriais();
+      mostrarToast('Material removido.', 'error');
+    }
+
+    function editarMaterial(index) {
+      const mat = materiais[index];
+      const novoNome = prompt('Nome:', mat.nome);
+      if (novoNome === null) return;
+      const novoPreco = prompt('Preço unitário (R$):', mat.preco);
+      if (novoPreco === null) return;
+      const novaQtd = prompt('Quantidade em estoque:', mat.quantidade);
+      if (novaQtd === null) return;
+
+      if (!novoNome.trim() || isNaN(parseFloat(novoPreco)) || parseFloat(novoPreco) < 0) {
+        mostrarToast('Dados inválidos. Operação cancelada.', 'error');
+        return;
+      }
+
+      materiais[index] = {
+        nome: novoNome.trim(),
+        preco: parseFloat(novoPreco).toFixed(2),
+        quantidade: parseInt(novaQtd) || 0
+      };
+
+      localStorage.setItem('lacos_materiais', JSON.stringify(materiais));
+      renderizarMateriais();
+      mostrarToast('Material atualizado!', 'success');
+    }
+
+    function limparFormMaterial() {
+      document.getElementById('material-nome').value = '';
+      document.getElementById('material-preco').value = '';
+      document.getElementById('material-qtd').value = '';
+    }
+
+    // ------------------------------------------------------------
+    // INTEGRAÇÃO: MATERIAL -> CALCULADORA
+    // ------------------------------------------------------------
+    function atualizarSelectMateriais() {
+      const select = document.getElementById('material-select');
+      select.innerHTML = '<option value="">-- Selecione --</option>';
+      materiais.forEach((mat, index) => {
+        const opt = document.createElement('option');
+        opt.value = index;
+        opt.textContent = `${mat.nome} (R$ ${parseFloat(mat.preco).toFixed(2)})`;
+        select.appendChild(opt);
+      });
+    }
+
+    function usarMaterialSelecionado() {
+      const select = document.getElementById('material-select');
+      const index = select.value;
+      if (index === '') return;
+      usarMaterial(parseInt(index));
+      // Resetar select para evitar reuso acidental
+      select.value = '';
+    }
+
+    function usarMaterial(index) {
+      const mat = materiais[index];
+      if (!mat) return;
+      document.getElementById('custo-material').value = mat.preco;
+      calcularPreco();
+      mostrarToast(`Custo preenchido com "${mat.nome}" (R$ ${mat.preco})`, 'success');
+    }
+
+    // ------------------------------------------------------------
+    // LÓGICA DE PRECIFICAÇÃO (cálculo automático com oninput)
+    // ------------------------------------------------------------
+    function calcularPreco() {
+      const custoMaterial = parseFloat(document.getElementById('custo-material').value) || 0;
+      const tempoMinutos = parseFloat(document.getElementById('tempo-minutos').value) || 0;
+      const valorHora = parseFloat(document.getElementById('valor-hora').value) || 0;
+      const margemLucro = parseFloat(document.getElementById('margem-lucro').value) || 0;
+
+      const custoMaoObra = (valorHora / 60) * tempoMinutos;
+      const custoTotalBase = custoMaterial + custoMaoObra;
+      const precoFinal = custoTotalBase + (custoTotalBase * (margemLucro / 100));
+
+      document.getElementById('res-mao-obra').innerText = `R$ ${custoMaoObra.toFixed(2)}`;
+      document.getElementById('res-custo-total').innerText = `R$ ${custoTotalBase.toFixed(2)}`;
+      document.getElementById('res-preco-final').innerText = `R$ ${precoFinal.toFixed(2)}`;
+
+      document.getElementById('resultado').style.display = 'block';
+    }
+
+    // ------------------------------------------------------------
+    // INTEGRAÇÃO: Cálculo -> Novo Pedido
+    // ------------------------------------------------------------
+    function criarPedidoDoCalculo() {
+      const nomeLaco = document.getElementById('nome-laco').value.trim();
+      const precoFinal = document.getElementById('res-preco-final').innerText.replace('R$ ', '').replace(',', '.');
+
+      if (!nomeLaco) {
+        mostrarToast('Por favor, dê um nome ao laço primeiro.', 'error');
+        return;
+      }
+
+      if (!precoFinal || parseFloat(precoFinal) === 0) {
+        mostrarToast('Calcule o preço antes de criar o pedido.', 'error');
+        return;
+      }
+
+      document.getElementById('pedido-item').value = nomeLaco;
+      document.getElementById('pedido-valor').value = parseFloat(precoFinal).toFixed(2);
+      document.getElementById('pedido-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+      mostrarToast(`Preço de "${nomeLaco}" copiado para o pedido!`, 'success');
+    }
+
+    // ------------------------------------------------------------
+    // LÓGICA DE PEDIDOS (LOCAL STORAGE)
+    // ------------------------------------------------------------
+    let pedidos = JSON.parse(localStorage.getItem('lacos_pedidos')) || [];
+
+    function renderizarPedidos() {
+      const lista = document.getElementById('lista-pedidos');
+      lista.innerHTML = '';
+
+      if (pedidos.length === 0) {
+        lista.innerHTML = '<li class="empty-state">Nenhum pedido cadastrado ainda.</li>';
+        atualizarResumo();
+        return;
+      }
+
+      pedidos.forEach((pedido, index) => {
+        const li = document.createElement('li');
+
+        const valor = parseFloat(pedido.valor) || 0;
+        const isDone = pedido.status === 'Concluído';
+        const dataFormatada = pedido.data ? new Date(pedido.data).toLocaleString('pt-BR') : 'Sem data';
+
+        li.innerHTML = `
+          <div class="li-header">
+            <div class="li-info">
+              <span class="cliente">${pedido.cliente || 'Cliente'}</span>
+              <span class="item">${pedido.item || 'Item'}</span>
+              <span class="data">📅 ${dataFormatada}</span>
+            </div>
+            <div class="li-actions">
+              <span class="badge ${isDone ? 'badge-done' : 'badge-pending'}">${isDone ? '✅ Concluído' : '⏳ Pendente'}</span>
+              <span style="font-weight:bold; font-size:1rem;">R$ ${valor.toFixed(2)}</span>
+            </div>
+          </div>
+          <div class="li-actions" style="justify-content: flex-end;">
+            <button class="btn-icon success" onclick="toggleStatus(${index})" title="Alternar status">🔄</button>
+            <button class="btn-icon" onclick="editarPedido(${index})" title="Editar valor">✏️</button>
+            <button class="btn-icon danger" onclick="removerPedido(${index})" title="Excluir">🗑️</button>
+          </div>
+        `;
+        lista.appendChild(li);
+      });
+
+      atualizarResumo();
+    }
+
+    function salvarPedido() {
+      const cliente = document.getElementById('cliente-nome').value.trim();
+      const item = document.getElementById('pedido-item').value.trim();
+      const valor = document.getElementById('pedido-valor').value.trim();
+
+      if (!cliente || !item || !valor) {
+        mostrarToast('Preencha todos os campos do pedido.', 'error');
+        return;
+      }
+
+      if (isNaN(parseFloat(valor)) || parseFloat(valor) < 0) {
+        mostrarToast('Valor inválido. Digite um número positivo.', 'error');
+        return;
+      }
+
+      const novoPedido = {
+        cliente,
+        item,
+        valor: parseFloat(valor).toFixed(2),
+        data: new Date().toISOString(),
+        status: 'Pendente'
+      };
+
+      pedidos.push(novoPedido);
+      localStorage.setItem('lacos_pedidos', JSON.stringify(pedidos));
+
+      document.getElementById('cliente-nome').value = '';
+      document.getElementById('pedido-item').value = '';
+      document.getElementById('pedido-valor').value = '';
+
+      renderizarPedidos();
+      mostrarToast(`Pedido de ${cliente} salvo com sucesso! 🎀`, 'success');
+    }
+
+    function removerPedido(index) {
+      if (!confirm('Tem certeza que deseja excluir este pedido?')) return;
+      const nome = pedidos[index].cliente;
+      pedidos.splice(index, 1);
+      localStorage.setItem('lacos_pedidos', JSON.stringify(pedidos));
+      renderizarPedidos();
+      mostrarToast(`Pedido de ${nome} removido.`, 'error');
+    }
+
+    function toggleStatus(index) {
+      const novoStatus = pedidos[index].status === 'Concluído' ? 'Pendente' : 'Concluído';
+      pedidos[index].status = novoStatus;
+      localStorage.setItem('lacos_pedidos', JSON.stringify(pedidos));
+      renderizarPedidos();
+      mostrarToast(`Status alterado para "${novoStatus}".`, 'success');
+    }
+
+    function editarPedido(index) {
+      const novoValor = prompt('Editar valor do pedido (R$):', pedidos[index].valor);
+      if (novoValor === null) return;
+
+      const valorNum = parseFloat(novoValor.replace(',', '.'));
+      if (isNaN(valorNum) || valorNum < 0) {
+        mostrarToast('Valor inválido. Operação cancelada.', 'error');
+        return;
+      }
+
+      pedidos[index].valor = valorNum.toFixed(2);
+      localStorage.setItem('lacos_pedidos', JSON.stringify(pedidos));
+      renderizarPedidos();
+      mostrarToast('Valor atualizado com sucesso!', 'success');
+    }
+
+    // ------------------------------------------------------------
+    // RESUMO E TOTALIZADORES
+    // ------------------------------------------------------------
+    function atualizarResumo() {
+      const totalGeral = pedidos.reduce((acc, p) => acc + parseFloat(p.valor || 0), 0);
+      const totalPendentes = pedidos
+        .filter(p => p.status !== 'Concluído')
+        .reduce((acc, p) => acc + parseFloat(p.valor || 0), 0);
+      const totalConcluidos = pedidos
+        .filter(p => p.status === 'Concluído')
+        .reduce((acc, p) => acc + parseFloat(p.valor || 0), 0);
+
+      document.getElementById('total-geral').innerText = `R$ ${totalGeral.toFixed(2)}`;
+      document.getElementById('total-pendentes').innerText = `R$ ${totalPendentes.toFixed(2)}`;
+      document.getElementById('total-concluidos').innerText = `R$ ${totalConcluidos.toFixed(2)}`;
+      document.getElementById('total-pedidos-count').innerText = `${pedidos.length} itens`;
+    }
+
+    // ------------------------------------------------------------
+    // TOAST (feedback visual)
+    // ------------------------------------------------------------
+    let toastTimeout;
+
+    function mostrarToast(mensagem, tipo = 'success') {
+      const toast = document.getElementById('toast');
+      toast.innerText = mensagem;
+      toast.className = 'toast ' + tipo;
+
+      void toast.offsetWidth;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // ------------------------------------------------------------
+    // INICIALIZAÇÃO
+    // ------------------------------------------------------------
+    renderizarMateriais();
+    renderizarPedidos();
+
+    window.addEventListener('load', () => {
+      calcularPreco();
+    });
+  </script>
+</body>
+</html>
